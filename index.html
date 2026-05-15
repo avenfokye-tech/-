@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>老破小评估工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>老破小评估工具</h1>
+            <p class="subtitle">输入房产信息，获取评估报告</p>
+        </header>
+        
+        <main>
+            <form id="propertyForm">
+                <!-- 基本信息 -->
+                <section class="form-section">
+                    <h2>基本信息</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="city">所在城市</label>
+                            <input type="text" id="city" name="city" required placeholder="例如：北京">
+                        </div>
+                        <div class="form-group">
+                            <label for="community">小区名称</label>
+                            <input type="text" id="community" name="community" required placeholder="例如：阳光小区">
+                        </div>
+                        <div class="form-group">
+                            <label for="area">建筑面积 (平方米)</label>
+                            <input type="number" id="area" name="area" required min="1" step="0.01" placeholder="例如：60">
+                        </div>
+                        <div class="form-group">
+                            <label for="orientation">房屋朝向</label>
+                            <select id="orientation" name="orientation" required>
+                                <option value="">请选择朝向</option>
+                                <option value="east">东</option>
+                                <option value="south">南</option>
+                                <option value="west">西</option>
+                                <option value="north">北</option>
+                                <option value="southeast">东南</option>
+                                <option value="northeast">东北</option>
+                                <option value="southwest">西南</option>
+                                <option value="northwest">西北</option>
+                                <option value="south-north">南北通透</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="buildYear">建筑年代 (年)</label>
+                            <input type="number" id="buildYear" name="buildYear" required min="1900" max="2030" placeholder="例如：1990">
+                        </div>
+                        <div class="form-group">
+                            <label for="floor">当前楼层</label>
+                            <input type="number" id="floor" name="floor" required min="1" placeholder="例如：3">
+                        </div>
+                        <div class="form-group">
+                            <label for="totalFloors">总楼层</label>
+                            <input type="number" id="totalFloors" name="totalFloors" required min="1" placeholder="例如：6">
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- 附加选项 -->
+                <section class="form-section">
+                    <h2>附加选项</h2>
+                    <div class="checkbox-grid">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="fiveYearsOnly" name="fiveYearsOnly">
+                            <label for="fiveYearsOnly">满五唯一</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasElevator" name="hasElevator">
+                            <label for="hasElevator">有电梯</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasSchoolDistrict" name="hasSchoolDistrict">
+                            <label for="hasSchoolDistrict">有学区</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasSubway" name="hasSubway">
+                            <label for="hasSubway">有地铁</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasPark" name="hasPark">
+                            <label for="hasPark">有公园</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasHospital" name="hasHospital">
+                            <label for="hasHospital">有医院</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasMall" name="hasMall">
+                            <label for="hasMall">有商场</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasSupermarket" name="hasSupermarket">
+                            <label for="hasSupermarket">有超市</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasMarket" name="hasMarket">
+                            <label for="hasMarket">有菜市场</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasBusStation" name="hasBusStation">
+                            <label for="hasBusStation">有公交站</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasKindergarten" name="hasKindergarten">
+                            <label for="hasKindergarten">有幼儿园</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasPrimarySchool" name="hasPrimarySchool">
+                            <label for="hasPrimarySchool">有小学</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasMiddleSchool" name="hasMiddleSchool">
+                            <label for="hasMiddleSchool">有中学</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasUniversity" name="hasUniversity">
+                            <label for="hasUniversity">有大学</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasBank" name="hasBank">
+                            <label for="hasBank">有银行</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasPostOffice" name="hasPostOffice">
+                            <label for="hasPostOffice">有邮局</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasParking" name="hasParking">
+                            <label for="hasParking">有停车场</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasGym" name="hasGym">
+                            <label for="hasGym">有健身房</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasPool" name="hasPool">
+                            <label for="hasPool">有游泳池</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasTennisCourt" name="hasTennisCourt">
+                            <label for="hasTennisCourt">有网球场</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasBasketballCourt" name="hasBasketballCourt">
+                            <label for="hasBasketballCourt">有篮球场</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasFootballField" name="hasFootballField">
+                            <label for="hasFootballField">有足球场</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasBadmintonCourt" name="hasBadmintonCourt">
+                            <label for="hasBadmintonCourt">有羽毛球场</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasTableTennis" name="hasTableTennis">
+                            <label for="hasTableTennis">有乒乓球室</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasBilliards" name="hasBilliards">
+                            <label for="hasBilliards">有台球室</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasChessRoom" name="hasChessRoom">
+                            <label for="hasChessRoom">有棋牌室</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasReadingRoom" name="hasReadingRoom">
+                            <label for="hasReadingRoom">有阅览室</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasPlayground" name="hasPlayground">
+                            <label for="hasPlayground">有儿童游乐场</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasSeniorCenter" name="hasSeniorCenter">
+                            <label for="hasSeniorCenter">有老年活动中心</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasCommunityService" name="hasCommunityService">
+                            <label for="hasCommunityService">有社区服务中心</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasPropertyManagement" name="hasPropertyManagement">
+                            <label for="hasPropertyManagement">有物业管理</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasSecurity" name="hasSecurity">
+                            <label for="hasSecurity">有安保</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasSurveillance" name="hasSurveillance">
+                            <label for="hasSurveillance">有监控</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasAccessControl" name="hasAccessControl">
+                            <label for="hasAccessControl">有门禁</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasDeliveryLocker" name="hasDeliveryLocker">
+                            <label for="hasDeliveryLocker">有快递柜</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="hasChargingStation" name="hasChargingStation">
+                            <label for="hasChargingStation">有充电桩</label>
+                        </div>
+                    </div>
+                </section>
+                
+                <div class="form-actions">
+                    <button type="button" id="calculateBtn" class="btn-primary">生成评估报告</button>
+                    <button type="reset" class="btn-secondary">重置表单</button>
+                </div>
+            </form>
+            
+            <!-- 评估报告 -->
+            <section id="reportSection" class="report-section hidden">
+                <h2>评估报告</h2>
+                <div class="report-content">
+                    <div class="report-header">
+                        <h3 id="reportTitle"></h3>
+                        <p id="reportDate"></p>
+                    </div>
+                    
+                    <div class="report-grid">
+                        <div class="report-group">
+                            <h4>基本信息</h4>
+                            <div class="report-item">
+                                <span class="label">所在城市：</span>
+                                <span id="reportCity" class="value"></span>
+                            </div>
+                            <div class="report-item">
+                                <span class="label">小区名称：</span>
+                                <span id="reportCommunity" class="value"></span>
+                            </div>
+                            <div class="report-item">
+                                <span class="label">建筑面积：</span>
+                                <span id="reportArea" class="value"></span>
+                            </div>
+                            <div class="report-item">
+                                <span class="label">房屋朝向：</span>
+                                <span id="reportOrientation" class="value"></span>
+                            </div>
+                            <div class="report-item">
+                                <span class="label">建筑年代：</span>
+                                <span id="reportBuildYear" class="value"></span>
+                            </div>
+                            <div class="report-item">
+                                <span class="label">楼层：</span>
+                                <span id="reportFloor" class="value"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="report-group">
+                            <h4>评估信息</h4>
+                            <div class="report-item highlight">
+                                <span class="label">评估单价：</span>
+                                <span id="reportUnitPrice" class="value"></span>
+                            </div>
+                            <div class="report-item highlight">
+                                <span class="label">评估总价：</span>
+                                <span id="reportTotalPrice" class="value"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="report-group">
+                        <h4>配套设施</h4>
+                        <div id="reportFacilities" class="facilities-list"></div>
+                    </div>
+                    
+                    <div class="report-group">
+                        <h4>评估说明</h4>
+                        <p id="reportExplanation" class="explanation"></p>
+                    </div>
+                    
+                    <div class="report-actions">
+                        <button type="button" id="printReport" class="btn-secondary">打印报告</button>
+                        <button type="button" id="newAssessment" class="btn-primary">重新评估</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>老破小评估工具 &copy; 2026</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
